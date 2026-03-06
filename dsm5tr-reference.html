@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSM-5-TR Diagnostic Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --bg2: #222222;
+    --bg3: #2a2a2a;
+    --bg4: #323232;
+    --border: #3a3a3a;
+    --border2: #444444;
+    --text: #e8e4df;
+    --text2: #a09890;
+    --text3: #706860;
+    --accent: #c9a96e;
+    --accent2: #e8c88a;
+    --accent-dim: rgba(201,169,110,0.15);
+    --red: #d4796a;
+    --blue: #7ab3cc;
+    --green: #8abf8a;
+    --purple: #a98fbf;
+    --teal: #7abfb3;
+    --orange: #d4996a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 18px;
+    color: var(--accent);
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .logo span {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text2);
+    font-size: 13px;
+    display: block;
+    line-height: 1.1;
+  }
+  .search-wrap {
+    flex: 1;
+    position: relative;
+    max-width: 600px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  #searchInput {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    padding: 8px 12px 8px 32px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  #searchInput:focus { border-color: var(--accent); }
+  #searchInput::placeholder { color: var(--text3); }
+  .result-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    white-space: nowrap;
+  }
+  .result-count.active { color: var(--accent); }
+
+  /* LAYOUT */
+  .container { display: flex; min-height: calc(100vh - 80px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 12px 0;
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+  .sidebar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 4px 14px 8px;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: background 0.1s;
+    border-left: 2px solid transparent;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.3;
+  }
+  .sidebar-item:hover { background: var(--bg3); color: var(--text); }
+  .sidebar-item.active {
+    border-left-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent2);
+  }
+  .sidebar-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sidebar-count {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    background: var(--bg3);
+    border-radius: 3px;
+    padding: 1px 4px;
+  }
+  .sidebar-toggle {
+    display: none;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text2);
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* MAIN */
+  main {
+    flex: 1;
+    padding: 20px 20px;
+    overflow-y: auto;
+    max-width: 900px;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    margin-bottom: 32px;
+  }
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .chapter-header:hover .chapter-title { color: var(--accent2); }
+  .chapter-chevron {
+    color: var(--text3);
+    font-size: 10px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .chapter.open .chapter-chevron { transform: rotate(90deg); }
+  .chapter-body {
+    display: none;
+    padding-top: 12px;
+  }
+  .chapter.open .chapter-body { display: block; }
+  .chapter-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .chapter-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .chapter-count {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    background: var(--bg3);
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+
+  /* DIAGNOSIS CARD */
+  .dx-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .dx-card:hover { border-color: var(--border2); }
+  .dx-card.hidden { display: none; }
+  .dx-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .dx-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    background: var(--bg3);
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin-top: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dx-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.35;
+  }
+  .dx-chevron {
+    color: var(--text3);
+    font-size: 10px;
+    margin-top: 4px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .dx-card.open .dx-chevron { transform: rotate(90deg); }
+  .dx-body {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .dx-card.open .dx-body { display: block; }
+  .dx-section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+  .criteria-list {
+    list-style: none;
+    padding: 0;
+  }
+  .criteria-list > li {
+    display: flex;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+  .criteria-list > li:last-child { border-bottom: none; }
+  .criteria-list > li .lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    min-width: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .sub-list {
+    list-style: none;
+    margin-top: 6px;
+    padding-left: 0;
+  }
+  .sub-list li {
+    display: flex;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .sub-list li::before {
+    content: '–';
+    color: var(--text3);
+    flex-shrink: 0;
+  }
+  .criteria-note {
+    font-size: 12px;
+    color: var(--text3);
+    font-style: italic;
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: var(--bg3);
+    border-radius: 4px;
+    border-left: 2px solid var(--border2);
+  }
+  .specifiers {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 6px;
+  }
+  .specifiers strong { color: var(--text2); font-weight: 500; }
+
+  /* HIGHLIGHT */
+  mark {
+    background: rgba(201,169,110,0.3);
+    color: var(--accent2);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+    display: none;
+  }
+  .empty-state.visible { display: block; }
+  .empty-state h3 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 20px;
+    color: var(--text2);
+    margin-bottom: 8px;
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin-top: 40px;
+    padding: 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: var(--text2); }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .sidebar { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; width: 100%; min-width: 0; height: 100vh; top: 0; border-right: none; }
+    .sidebar.open { display: block; }
+    .sidebar-toggle { display: flex; }
+    .container { flex-direction: column; }
+    main { padding: 14px 12px; max-width: 100%; }
+    .logo span { display: none; }
+    .header-top { gap: 8px; }
+    .sidebar-close { display: flex; padding: 12px 14px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+    .sidebar-close-btn { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--text2); padding: 4px 10px; font-size: 12px; cursor: pointer; }
+    .chapter-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">
+      DSM-5-TR
+      <span>Diagnostic Reference</span>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search diagnoses, symptoms, criteria…" autocomplete="off">
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle">☰ Categories</button>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-close">
+      <span style="font-size:12px;color:var(--text2);font-weight:500">Categories</span>
+      <button class="sidebar-close-btn" id="sidebarClose">✕ Close</button>
+    </div>
+    <div class="sidebar-label">Disorder Categories</div>
+    <div id="sidebarNav"></div>
+  </nav>
+
+  <main id="main">
+    <div id="chaptersContainer"></div>
+    <div class="empty-state" id="emptyState">
+      <h3>No results found</h3>
+      <p>Try different keywords or browse by category.</p>
+    </div>
+    <div class="disclaimer">
+      <strong>Clinical Reference Notice:</strong> This tool presents DSM-5-TR diagnostic criteria for educational and clinical reference purposes only. Criteria are summarized from the DSM-5-TR (APA, 2022). All diagnoses require clinical judgment by a qualified mental health professional. This tool does not replace the full DSM-5-TR text, which should be consulted for complete criteria, specifiers, differential diagnosis, and clinical notes. ICD-10-CM codes shown are for reference.
+    </div>
+  </main>
+</div>
+
+<script>
+const CATEGORIES = [
+  { id: 'neurodevelopmental', label: 'Neurodevelopmental Disorders', color: '#7ab3cc' },
+  { id: 'psychotic', label: 'Schizophrenia Spectrum & Other Psychotic Disorders', color: '#a98fbf' },
+  { id: 'bipolar', label: 'Bipolar & Related Disorders', color: '#c9a96e' },
+  { id: 'depressive', label: 'Depressive Disorders', color: '#d4796a' },
+  { id: 'anxiety', label: 'Anxiety Disorders', color: '#8abf8a' },
+  { id: 'ocd', label: 'OCD & Related Disorders', color: '#7abfb3' },
+  { id: 'trauma', label: 'Trauma- & Stressor-Related Disorders', color: '#d4996a' },
+  { id: 'dissociative', label: 'Dissociative Disorders', color: '#c98fa9' },
+  { id: 'somatic', label: 'Somatic Symptom & Related Disorders', color: '#9fbf8a' },
+  { id: 'feeding', label: 'Feeding & Eating Disorders', color: '#bf9a7a' },
+  { id: 'elimination', label: 'Elimination Disorders', color: '#8aaabf' },
+  { id: 'sleep', label: 'Sleep-Wake Disorders', color: '#7a9fbf' },
+  { id: 'sexual', label: 'Sexual Dysfunctions', color: '#bf8a9f' },
+  { id: 'gender', label: 'Gender Dysphoria', color: '#9a8abf' },
+  { id: 'disruptive', label: 'Disruptive, Impulse-Control & Conduct Disorders', color: '#bf7a7a' },
+  { id: 'substance', label: 'Substance-Related & Addictive Disorders', color: '#bfaa7a' },
+  { id: 'neurocognitive', label: 'Neurocognitive Disorders', color: '#7abfbf' },
+  { id: 'personality', label: 'Personality Disorders', color: '#aa7abf' },
+  { id: 'paraphilic', label: 'Paraphilic Disorders', color: '#bf9a8a' },
+  { id: 'other', label: 'Other Mental Disorders & Conditions', color: '#8a9abf' },
+];
+
+const DATA = [
+  // ─── NEURODEVELOPMENTAL ─────────────────────────────────────────────────────
+  { cat: 'neurodevelopmental', code: 'F84.0', name: 'Autism Spectrum Disorder (ASD)',
+    criteria: [
+      { lbl:'A', text:'Persistent deficits in social communication and social interaction across multiple contexts:', subs:[
+        'Deficits in social-emotional reciprocity (e.g., abnormal social approach, failure of back-and-forth conversation)',
+        'Deficits in nonverbal communicative behaviors (e.g., poorly integrated verbal and nonverbal communication)',
+        'Deficits in developing, maintaining, and understanding relationships'
+      ]},
+      { lbl:'B', text:'Restricted, repetitive patterns of behavior, interests, or activities (≥2):', subs:[
+        'Stereotyped or repetitive motor movements, use of objects, or speech',
+        'Insistence on sameness, inflexible adherence to routines',
+        'Highly restricted, fixated interests abnormal in intensity or focus',
+        'Hyper- or hyporeactivity to sensory input or unusual sensory interest'
+      ]},
+      { lbl:'C', text:'Symptoms must be present in early developmental period (may not fully manifest until demands exceed capacities).' },
+      { lbl:'D', text:'Symptoms cause clinically significant impairment in social, occupational, or other important areas.' },
+      { lbl:'E', text:'Not better explained by intellectual disability or global developmental delay.' },
+    ],
+    note:'Specify: With/without accompanying intellectual impairment; with/without language impairment; associated with known medical/genetic condition; severity level (1–3) for each domain.'
+  },
+  { cat: 'neurodevelopmental', code: 'F90.x', name: 'Attention-Deficit/Hyperactivity Disorder (ADHD)',
+    criteria: [
+      { lbl:'A', text:'Persistent pattern of inattention and/or hyperactivity-impulsivity that interferes with functioning or development:', subs:[
+        'INATTENTION (≥6 symptoms, ≥5 for adults ≥17): fails to give close attention to details; difficulty sustaining attention; does not seem to listen; fails to follow through on instructions; difficulty organizing tasks; avoids sustained mental effort; loses things; easily distracted; forgetful in daily activities',
+        'HYPERACTIVITY-IMPULSIVITY (≥6 symptoms, ≥5 for adults ≥17): fidgets/squirms; leaves seat; runs/climbs inappropriately; unable to play quietly; "on the go"; talks excessively; blurts out answers; difficulty waiting turn; interrupts/intrudes on others'
+      ]},
+      { lbl:'B', text:'Several inattentive or hyperactive-impulsive symptoms present before age 12.' },
+      { lbl:'C', text:'Symptoms present in ≥2 settings (e.g., home, school, work, social).' },
+      { lbl:'D', text:'Clear evidence of interference with social, academic, or occupational functioning.' },
+      { lbl:'E', text:'Not occurring exclusively during psychosis; not better explained by another mental disorder.' },
+    ],
+    note:'Specify presentation: Combined (F90.2); Predominantly Inattentive (F90.0); Predominantly Hyperactive-Impulsive (F90.1). Partial remission specifier available.'
+  },
+  { cat: 'neurodevelopmental', code: 'F81.0', name: 'Specific Learning Disorder – Reading',
+    criteria: [
+      { lbl:'A', text:'Difficulties learning and using academic skills, despite targeted intervention (≥1 for ≥6 months): inaccurate/slow/effortful word reading; difficulty decoding; poor spelling; difficulty with written expression; difficulty with number sense or arithmetic; difficulty with math reasoning.' },
+      { lbl:'B', text:'Affected skills are substantially below expected for chronological age; confirmed by standardized tests and comprehensive clinical assessment.' },
+      { lbl:'C', text:'Onset during school-age years.' },
+      { lbl:'D', text:'Not better explained by intellectual disability, uncorrected visual/auditory acuity, other neurological or mental disorder, psychosocial adversity, language instruction inadequacy.' },
+    ],
+    note:'Specify domain: With impairment in reading (dyslexia); with impairment in written expression (dysgraphia); with impairment in mathematics (dyscalculia). Severity: mild, moderate, severe.'
+  },
+  { cat: 'neurodevelopmental', code: 'F80.x', name: 'Language Disorder',
+    criteria: [
+      { lbl:'A', text:'Persistent difficulties in acquisition and use of language across modalities due to deficits in comprehension or production, including: reduced vocabulary; limited sentence structure; impairments in discourse.' },
+      { lbl:'B', text:'Language abilities substantially and quantifiably below expected for age; results in functional limitations.' },
+      { lbl:'C', text:'Onset in early developmental period.' },
+      { lbl:'D', text:'Not attributable to hearing/sensory impairment, motor dysfunction, or another medical/neurological condition.' },
+    ]
+  },
+  { cat: 'neurodevelopmental', code: 'F98.5', name: 'Tourette\'s Disorder',
+    criteria: [
+      { lbl:'A', text:'Both multiple motor tics AND one or more vocal tics have been present, though not necessarily concurrently.' },
+      { lbl:'B', text:'Tics may wax and wane in frequency but have persisted for >1 year since first tic onset.' },
+      { lbl:'C', text:'Onset before age 18.' },
+      { lbl:'D', text:'Not attributable to physiological effects of a substance or other medical condition.' },
+    ]
+  },
+  { cat: 'neurodevelopmental', code: 'F70-F79', name: 'Intellectual Developmental Disorder (Intellectual Disability)',
+    criteria: [
+      { lbl:'A', text:'Deficits in intellectual functions (reasoning, problem solving, planning, abstract thinking, judgment, learning from instruction/experience, practical understanding) confirmed by clinical assessment and standardized intelligence testing.' },
+      { lbl:'B', text:'Deficits in adaptive functioning that result in failure to meet developmental and sociocultural standards for personal independence and social responsibility (across ≥1 domain: conceptual, social, practical).' },
+      { lbl:'C', text:'Onset during the developmental period.' },
+    ],
+    note:'Severity based on adaptive functioning, not IQ: Mild (F70), Moderate (F71), Severe (F72), Profound (F73).'
+  },
+
+  // ─── SCHIZOPHRENIA SPECTRUM ──────────────────────────────────────────────────
+  { cat: 'psychotic', code: 'F20.9', name: 'Schizophrenia',
+    criteria: [
+      { lbl:'A', text:'≥2 of the following for ≥1 month (at least one must be 1, 2, or 3):', subs:[
+        '1. Delusions',
+        '2. Hallucinations',
+        '3. Disorganized speech',
+        '4. Grossly disorganized or catatonic behavior',
+        '5. Negative symptoms (diminished emotional expression or avolition)'
+      ]},
+      { lbl:'B', text:'Level of functioning in work, interpersonal relations, or self-care markedly below premorbid level.' },
+      { lbl:'C', text:'Continuous signs for ≥6 months, including ≥1 month of Criterion A symptoms.' },
+      { lbl:'D', text:'Schizoaffective disorder and depressive or bipolar disorder with psychotic features excluded.' },
+      { lbl:'E', text:'Not attributable to substance/medication or another medical condition.' },
+      { lbl:'F', text:'No ASD or childhood-onset communication disorder, unless prominent delusions/hallucinations also present ≥1 month.' },
+    ],
+    note:'Specify course after 1 year: first episode, multiple episodes, continuous, unspecified. Specify current severity.'
+  },
+  { cat: 'psychotic', code: 'F25.x', name: 'Schizoaffective Disorder',
+    criteria: [
+      { lbl:'A', text:'An uninterrupted period of illness including a major mood episode (MDD or manic) concurrent with Criterion A of Schizophrenia.' },
+      { lbl:'B', text:'Delusions or hallucinations for ≥2 weeks in absence of a major mood episode during the lifetime of the illness.' },
+      { lbl:'C', text:'Major mood episode symptoms present for majority of active and residual illness.' },
+      { lbl:'D', text:'Not attributable to substance or another medical condition.' },
+    ],
+    note:'Specify: Bipolar type (F25.0); Depressive type (F25.1).'
+  },
+  { cat: 'psychotic', code: 'F22', name: 'Delusional Disorder',
+    criteria: [
+      { lbl:'A', text:'Presence of ≥1 delusion for ≥1 month.' },
+      { lbl:'B', text:'Criterion A for Schizophrenia has never been met (hallucinations, if present, are not prominent).' },
+      { lbl:'C', text:'Functioning is not markedly impaired; behavior not obviously bizarre apart from impact of delusion.' },
+      { lbl:'D', text:'If manic/depressive episodes occurred, brief relative to delusional periods.' },
+      { lbl:'E', text:'Not attributable to a substance/medication or another medical condition.' },
+    ],
+    note:'Specify type: Erotomanic, Grandiose, Jealous, Persecutory, Somatic, Mixed, Unspecified.'
+  },
+  { cat: 'psychotic', code: 'F23', name: 'Brief Psychotic Disorder',
+    criteria: [
+      { lbl:'A', text:'Presence of ≥1: delusions, hallucinations, disorganized speech, grossly disorganized or catatonic behavior.' },
+      { lbl:'B', text:'Duration ≥1 day, <1 month, with full return to premorbid level.' },
+      { lbl:'C', text:'Not better explained by MDD or bipolar with psychotic features, schizoaffective disorder, or schizophrenia, and not attributable to substance or medical condition.' },
+    ],
+    note:'Specify: With marked stressor; without marked stressor; with postpartum onset.'
+  },
+  { cat: 'personality', code: 'F21', name: 'Schizotypal Personality Disorder',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of social and interpersonal deficits with reduced capacity for close relationships and cognitive/perceptual distortions and eccentricities (≥5):', subs:[
+        'Ideas of reference',
+        'Odd beliefs or magical thinking',
+        'Unusual perceptual experiences',
+        'Odd thinking and speech',
+        'Suspiciousness or paranoid ideation',
+        'Inappropriate or constricted affect',
+        'Behavior/appearance that is odd, eccentric, or peculiar',
+        'Lack of close friends other than first-degree relatives',
+        'Excessive social anxiety'
+      ]},
+      { lbl:'B', text:'Not occurring exclusively during schizophrenia, bipolar/depressive disorder with psychotic features, another psychotic disorder, or ASD.' },
+    ]
+  },
+
+  // ─── BIPOLAR ─────────────────────────────────────────────────────────────────
+  { cat: 'bipolar', code: 'F31.x', name: 'Bipolar I Disorder',
+    criteria: [
+      { lbl:'A', text:'Criteria met for at least one Manic Episode.' },
+      { lbl:'—', text:'MANIC EPISODE: Distinct period of abnormally and persistently elevated/expansive/irritable mood AND persistently increased goal-directed activity or energy, ≥1 week (any duration if hospitalized).' },
+      { lbl:'B', text:'During manic period, ≥3 of (≥4 if mood is only irritable):', subs:[
+        'Inflated self-esteem or grandiosity',
+        'Decreased need for sleep',
+        'More talkative than usual / pressured speech',
+        'Flight of ideas or subjective racing thoughts',
+        'Distractibility',
+        'Increased goal-directed activity or psychomotor agitation',
+        'Excessive involvement in activities with high potential for painful consequences'
+      ]},
+      { lbl:'C', text:'Marked impairment in social/occupational functioning, requires hospitalization, or psychotic features present.' },
+      { lbl:'D', text:'Not attributable to substance or another medical condition.' },
+    ],
+    note:'Specify current/most recent episode, severity, psychotic features, course. Mixed features, rapid cycling, peripartum onset, seasonal pattern specifiers available.'
+  },
+  { cat: 'bipolar', code: 'F31.8x', name: 'Bipolar II Disorder',
+    criteria: [
+      { lbl:'A', text:'Criteria met for at least one Hypomanic Episode AND at least one Major Depressive Episode.' },
+      { lbl:'B', text:'No manic episode has ever occurred.' },
+      { lbl:'C', text:'The hypomanic and MDE are not better explained by schizoaffective disorder or other psychotic disorders.' },
+      { lbl:'D', text:'Symptoms of depression or unpredictability caused by hypomanic/depressive cycles cause clinically significant distress or impairment.' },
+    ],
+    note:'HYPOMANIC EPISODE: Same symptom criteria as mania but ≥4 consecutive days; not severe enough to cause marked impairment or require hospitalization; no psychotic features.'
+  },
+  { cat: 'bipolar', code: 'F34.0', name: 'Cyclothymic Disorder',
+    criteria: [
+      { lbl:'A', text:'For ≥2 years (≥1 year in children/adolescents), numerous periods of hypomanic symptoms not meeting criteria for hypomanic episode AND numerous periods of depressive symptoms not meeting criteria for MDE.' },
+      { lbl:'B', text:'During the ≥2-year period, hypomanic and depressive periods present ≥50% of time; individual has not been symptom-free for >2 months.' },
+      { lbl:'C', text:'Criteria for MDE, manic, or hypomanic episode never met.' },
+      { lbl:'D', text:'Not better explained by a psychotic disorder.' },
+      { lbl:'E', text:'Not attributable to substance or another medical condition.' },
+      { lbl:'F', text:'Clinically significant distress or impairment.' },
+    ]
+  },
+
+  // ─── DEPRESSIVE ──────────────────────────────────────────────────────────────
+  { cat: 'depressive', code: 'F32.x / F33.x', name: 'Major Depressive Disorder (MDD)',
+    criteria: [
+      { lbl:'A', text:'≥5 symptoms during same 2-week period; change from previous functioning; at least one must be (1) or (2):', subs:[
+        '1. Depressed mood most of the day, nearly every day',
+        '2. Markedly diminished interest or pleasure in all/almost all activities',
+        '3. Significant weight loss/gain or appetite change (>5% body weight in one month)',
+        '4. Insomnia or hypersomnia nearly every day',
+        '5. Psychomotor agitation or retardation (observable by others)',
+        '6. Fatigue or loss of energy nearly every day',
+        '7. Feelings of worthlessness or excessive/inappropriate guilt',
+        '8. Diminished ability to think/concentrate or indecisiveness',
+        '9. Recurrent thoughts of death, suicidal ideation, or suicide attempt'
+      ]},
+      { lbl:'B', text:'Symptoms cause clinically significant distress or impairment.' },
+      { lbl:'C', text:'Not attributable to substance or another medical condition.' },
+      { lbl:'D', text:'Not better explained by psychotic disorder spectrum.' },
+      { lbl:'E', text:'No manic or hypomanic episode.' },
+    ],
+    note:'Specify: Single episode (F32) or recurrent (F33); severity (mild/moderate/severe); with/without psychotic features; with anxious distress, mixed features, melancholic features, atypical features, mood-congruent/incongruent psychotic features, catatonia, peripartum onset, seasonal pattern.'
+  },
+  { cat: 'depressive', code: 'F34.1', name: 'Persistent Depressive Disorder (Dysthymia)',
+    criteria: [
+      { lbl:'A', text:'Depressed mood for most of the day, for more days than not, for ≥2 years (≥1 year for children/adolescents).' },
+      { lbl:'B', text:'Presence of ≥2 while depressed:', subs:[
+        'Poor appetite or overeating',
+        'Insomnia or hypersomnia',
+        'Low energy or fatigue',
+        'Low self-esteem',
+        'Poor concentration or difficulty making decisions',
+        'Feelings of hopelessness'
+      ]},
+      { lbl:'C', text:'Never without symptoms for >2 months during 2-year period.' },
+      { lbl:'D', text:'MDE criteria may be continuously present for 2 years.' },
+      { lbl:'E', text:'No manic/hypomanic episode; no cyclothymic disorder.' },
+      { lbl:'F', text:'Not better explained by a psychotic disorder.' },
+      { lbl:'G', text:'Not attributable to substance or medical condition.' },
+      { lbl:'H', text:'Clinically significant distress or impairment.' },
+    ]
+  },
+  { cat: 'depressive', code: 'N94.3 / F32.81', name: 'Premenstrual Dysphoric Disorder (PMDD)',
+    criteria: [
+      { lbl:'A', text:'In majority of menstrual cycles, ≥5 symptoms in the final week before menses onset, improving within days after onset, minimal/absent in postmenstrual week.' },
+      { lbl:'B', text:'≥1 of: Marked affective lability; marked irritability/anger/increased interpersonal conflicts; marked depressed mood, hopelessness, or self-deprecating thoughts; marked anxiety, tension, or feeling keyed up.' },
+      { lbl:'C', text:'≥1 additional from: decreased interest in usual activities; subjective difficulty concentrating; lethargy/fatigue; marked appetite changes/cravings; hypersomnia or insomnia; sense of being overwhelmed; physical symptoms (breast tenderness, bloating, weight gain, joint/muscle pain).' },
+      { lbl:'D', text:'Clinically significant distress or interference with work, school, usual activities, or relationships.' },
+      { lbl:'E', text:'Not merely an exacerbation of another disorder.' },
+      { lbl:'F', text:'Criterion A confirmed by prospective daily ratings for ≥2 symptomatic cycles.' },
+      { lbl:'G', text:'Not attributable to substance or medical condition.' },
+    ]
+  },
+  { cat: 'depressive', code: 'F32.0', name: 'Disruptive Mood Dysregulation Disorder (DMDD)',
+    criteria: [
+      { lbl:'A', text:'Severe, recurrent temper outbursts manifested verbally and/or behaviorally that are grossly out of proportion in intensity or duration to the situation or provocation.' },
+      { lbl:'B', text:'Temper outbursts inconsistent with developmental level.' },
+      { lbl:'C', text:'Temper outbursts occur, on average, ≥3 times per week.' },
+      { lbl:'D', text:'Mood between outbursts is persistently irritable or angry most of the day, nearly every day, and observable by others.' },
+      { lbl:'E', text:'Criteria A–D present for ≥12 months; not symptom-free for ≥3 consecutive months.' },
+      { lbl:'F', text:'Present in ≥2 settings and severe in ≥1.' },
+      { lbl:'G', text:'Onset before age 10; diagnosis not made before 6 or after 18.' },
+      { lbl:'H', text:'No distinct period of ≥1 day meeting full criteria for manic/hypomanic episode.' },
+      { lbl:'I', text:'Behaviors not exclusively during MDE and not better explained by another disorder.' },
+      { lbl:'J', text:'Not attributable to substance or medical condition.' },
+    ]
+  },
+
+  // ─── ANXIETY ─────────────────────────────────────────────────────────────────
+  { cat: 'anxiety', code: 'F41.1', name: 'Generalized Anxiety Disorder (GAD)',
+    criteria: [
+      { lbl:'A', text:'Excessive anxiety and worry about multiple events or activities, occurring more days than not for ≥6 months.' },
+      { lbl:'B', text:'Difficulty controlling the worry.' },
+      { lbl:'C', text:'≥3 of (≥1 in children):', subs:[
+        'Restlessness or feeling keyed up or on edge',
+        'Easily fatigued',
+        'Difficulty concentrating or mind going blank',
+        'Irritability',
+        'Muscle tension',
+        'Sleep disturbance (difficulty falling/staying asleep or restless sleep)'
+      ]},
+      { lbl:'D', text:'Clinically significant distress or impairment.' },
+      { lbl:'E', text:'Not attributable to substance or medical condition.' },
+      { lbl:'F', text:'Not better explained by another mental disorder.' },
+    ]
+  },
+  { cat: 'anxiety', code: 'F41.0', name: 'Panic Disorder',
+    criteria: [
+      { lbl:'A', text:'Recurrent unexpected panic attacks: abrupt surge of intense fear/discomfort peaking within minutes (≥4 of):', subs:[
+        'Palpitations, pounding heart, or accelerated heart rate',
+        'Sweating',
+        'Trembling or shaking',
+        'Shortness of breath or smothering sensation',
+        'Feelings of choking',
+        'Chest pain or discomfort',
+        'Nausea or abdominal distress',
+        'Dizziness, unsteady, lightheaded, or faint',
+        'Chills or hot flushes',
+        'Paresthesias',
+        'Derealization or depersonalization',
+        'Fear of losing control or "going crazy"',
+        'Fear of dying'
+      ]},
+      { lbl:'B', text:'≥1 attack followed by ≥1 month of: persistent concern/worry about additional attacks or their consequences, OR significant maladaptive behavioral change related to attacks.' },
+      { lbl:'C', text:'Not attributable to substance or medical condition.' },
+      { lbl:'D', text:'Not better explained by another mental disorder.' },
+    ]
+  },
+  { cat: 'anxiety', code: 'F40.10', name: 'Social Anxiety Disorder (Social Phobia)',
+    criteria: [
+      { lbl:'A', text:'Marked fear or anxiety about ≥1 social situation in which the individual is exposed to possible scrutiny by others.' },
+      { lbl:'B', text:'Fears that they will act in a way or show anxiety symptoms that will be negatively evaluated.' },
+      { lbl:'C', text:'Social situations almost always provoke fear or anxiety.' },
+      { lbl:'D', text:'Social situations are avoided or endured with intense fear/anxiety.' },
+      { lbl:'E', text:'Fear/anxiety out of proportion to actual threat posed by situation.' },
+      { lbl:'F', text:'Persistent, typically ≥6 months.' },
+      { lbl:'G', text:'Clinically significant distress or impairment.' },
+      { lbl:'H', text:'Not attributable to substance or medical condition.' },
+      { lbl:'I', text:'Not better explained by another mental disorder.' },
+      { lbl:'J', text:'If another medical condition present, fear is unrelated or excessive.' },
+    ],
+    note:'Specify: Performance only.'
+  },
+  { cat: 'anxiety', code: 'F40.0x', name: 'Agoraphobia',
+    criteria: [
+      { lbl:'A', text:'Marked fear/anxiety about ≥2 of: using public transportation; being in open spaces; being in enclosed places; standing in line or being in a crowd; being outside of home alone.' },
+      { lbl:'B', text:'Fear because escape might be difficult or help unavailable in event of panic-like symptoms.' },
+      { lbl:'C', text:'Situations almost always provoke fear/anxiety.' },
+      { lbl:'D', text:'Situations avoided, require companion, or endured with intense fear.' },
+      { lbl:'E', text:'Disproportionate to actual danger.' },
+      { lbl:'F', text:'Persistent, ≥6 months.' },
+      { lbl:'G', text:'Clinically significant distress or impairment.' },
+      { lbl:'H', text:'If another medical condition present, fear is excessive.' },
+      { lbl:'I', text:'Not better explained by another mental disorder.' },
+    ]
+  },
+  { cat: 'anxiety', code: 'F40.2xx', name: 'Specific Phobia',
+    criteria: [
+      { lbl:'A', text:'Marked fear/anxiety about a specific object or situation (e.g., flying, heights, animals, injection, blood, seeing an injury).' },
+      { lbl:'B', text:'Phobic object/situation almost always provokes immediate fear/anxiety.' },
+      { lbl:'C', text:'Actively avoided or endured with intense fear/anxiety.' },
+      { lbl:'D', text:'Disproportionate to actual danger.' },
+      { lbl:'E', text:'Persistent, ≥6 months.' },
+      { lbl:'F', text:'Clinically significant distress or impairment.' },
+      { lbl:'G', text:'Not better explained by another mental disorder.' },
+    ],
+    note:'Specify type: Animal; Natural environment; Blood-injection-injury; Situational; Other.'
+  },
+  { cat: 'anxiety', code: 'F93.0', name: 'Separation Anxiety Disorder',
+    criteria: [
+      { lbl:'A', text:'Developmentally inappropriate and excessive fear/anxiety concerning separation from attachment figures (≥3 of):', subs:[
+        'Excessive distress when anticipating or experiencing separation',
+        'Persistent worry about losing attachment figure or harm befalling them',
+        'Worry about event causing separation (e.g., getting lost)',
+        'Reluctance/refusal to go out due to fear of separation',
+        'Fearful/reluctant to be alone or without major attachment figure',
+        'Reluctance to sleep away from home or without attachment figure',
+        'Repeated nightmares involving separation',
+        'Somatic complaints when separation occurs or is anticipated'
+      ]},
+      { lbl:'B', text:'Persistent, ≥4 weeks in children; ≥6 months in adults.' },
+      { lbl:'C', text:'Clinically significant distress or impairment.' },
+      { lbl:'D', text:'Not better explained by another mental disorder.' },
+    ]
+  },
+  { cat: 'anxiety', code: 'F94.0', name: 'Selective Mutism',
+    criteria: [
+      { lbl:'A', text:'Consistent failure to speak in specific social situations despite speaking in other situations.' },
+      { lbl:'B', text:'Interferes with educational/occupational achievement or social communication.' },
+      { lbl:'C', text:'Duration ≥1 month (not limited to first month of school).' },
+      { lbl:'D', text:'Not attributable to lack of knowledge of or comfort with spoken language.' },
+      { lbl:'E', text:'Not better explained by a communication disorder and not exclusively during psychosis or ASD.' },
+    ]
+  },
+
+  // ─── OCD ─────────────────────────────────────────────────────────────────────
+  { cat: 'ocd', code: 'F42.2', name: 'Obsessive-Compulsive Disorder (OCD)',
+    criteria: [
+      { lbl:'A', text:'Presence of obsessions, compulsions, or both.', subs:[
+        'OBSESSIONS: Recurrent, persistent thoughts/urges/images experienced as intrusive and unwanted; individual attempts to suppress/ignore/neutralize them',
+        'COMPULSIONS: Repetitive behaviors or mental acts the individual feels driven to perform in response to obsession or rigid rules; aimed at reducing distress or preventing dreaded event; not realistically connected or clearly excessive'
+      ]},
+      { lbl:'B', text:'Obsessions/compulsions are time-consuming (>1 hour/day) or cause significant distress/impairment.' },
+      { lbl:'C', text:'Not attributable to substance or another medical condition.' },
+      { lbl:'D', text:'Not better explained by another mental disorder.' },
+    ],
+    note:'Specify insight: Good/fair; Poor; Absent (delusional). Specify: Tic-related.'
+  },
+  { cat: 'ocd', code: 'F45.22', name: 'Body Dysmorphic Disorder (BDD)',
+    criteria: [
+      { lbl:'A', text:'Preoccupation with ≥1 perceived defect or flaw in physical appearance not observable or slight to others.' },
+      { lbl:'B', text:'Repetitive behaviors (mirror checking, excessive grooming, skin picking, reassurance seeking) or mental acts (comparing appearance) in response to appearance concerns at some point.' },
+      { lbl:'C', text:'Clinically significant distress or impairment.' },
+      { lbl:'D', text:'Not better explained by an eating disorder.' },
+    ],
+    note:'Specify insight level; specify: With muscle dysmorphia.'
+  },
+  { cat: 'ocd', code: 'F42.3', name: 'Hoarding Disorder',
+    criteria: [
+      { lbl:'A', text:'Persistent difficulty discarding or parting with possessions, regardless of actual value.' },
+      { lbl:'B', text:'Due to perceived need to save items and distress associated with discarding.' },
+      { lbl:'C', text:'Results in accumulation of possessions that congest active living areas, substantially compromising their intended use.' },
+      { lbl:'D', text:'Clinically significant distress or impairment.' },
+      { lbl:'E', text:'Not attributable to another medical condition.' },
+      { lbl:'F', text:'Not better explained by another mental disorder.' },
+    ],
+    note:'Specify insight; specify: With excessive acquisition.'
+  },
+  { cat: 'ocd', code: 'F63.3', name: 'Trichotillomania (Hair-Pulling Disorder)',
+    criteria: [
+      { lbl:'A', text:'Recurrent pulling out of one\'s hair, resulting in hair loss.' },
+      { lbl:'B', text:'Repeated attempts to decrease or stop hair pulling.' },
+      { lbl:'C', text:'Clinically significant distress or impairment.' },
+      { lbl:'D', text:'Not attributable to another medical condition.' },
+      { lbl:'E', text:'Not better explained by another mental disorder.' },
+    ]
+  },
+  { cat: 'ocd', code: 'L98.1', name: 'Excoriation (Skin-Picking) Disorder',
+    criteria: [
+      { lbl:'A', text:'Recurrent skin picking resulting in skin lesions.' },
+      { lbl:'B', text:'Repeated attempts to decrease or stop skin picking.' },
+      { lbl:'C', text:'Clinically significant distress or impairment.' },
+      { lbl:'D', text:'Not attributable to a substance or another medical condition.' },
+      { lbl:'E', text:'Not better explained by another mental disorder.' },
+    ]
+  },
+
+  // ─── TRAUMA ──────────────────────────────────────────────────────────────────
+  { cat: 'trauma', code: 'F43.10', name: 'Post-Traumatic Stress Disorder (PTSD)',
+    criteria: [
+      { lbl:'A', text:'Exposure to actual or threatened death, serious injury, or sexual violence (in ≥1 way): direct experience; witnessing in person; learning of traumatic event to close family/friend; repeated/extreme exposure to aversive details (e.g., first responders).' },
+      { lbl:'B', text:'≥1 intrusion symptom:', subs:[
+        'Recurrent, involuntary, intrusive distressing memories',
+        'Recurrent distressing dreams related to event',
+        'Dissociative reactions (flashbacks)',
+        'Intense/prolonged psychological distress at trauma cues',
+        'Marked physiological reactions to trauma cues'
+      ]},
+      { lbl:'C', text:'≥1 avoidance symptom:', subs:[
+        'Avoidance of distressing trauma-related thoughts/feelings',
+        'Avoidance of external reminders (people, places, conversations, activities, objects, situations)'
+      ]},
+      { lbl:'D', text:'≥2 negative alterations in cognitions and mood:', subs:[
+        'Inability to remember important aspect of traumatic event',
+        'Persistent exaggerated negative beliefs about self, others, or world',
+        'Persistent distorted blame of self or others',
+        'Persistent negative emotional state (fear, horror, anger, guilt, shame)',
+        'Markedly diminished interest or participation in activities',
+        'Feelings of detachment or estrangement',
+        'Persistent inability to experience positive emotions'
+      ]},
+      { lbl:'E', text:'≥2 alterations in arousal/reactivity:', subs:[
+        'Irritable behavior and angry outbursts',
+        'Reckless or self-destructive behavior',
+        'Hypervigilance',
+        'Exaggerated startle response',
+        'Concentration problems',
+        'Sleep disturbance'
+      ]},
+      { lbl:'F', text:'Duration >1 month.' },
+      { lbl:'G', text:'Clinically significant distress or impairment.' },
+      { lbl:'H', text:'Not attributable to substance or medical condition.' },
+    ],
+    note:'Specify: With dissociative symptoms (depersonalization/derealization); With delayed expression. Preschool subtype (age ≤6) has modified criteria.'
+  },
+  { cat: 'trauma', code: 'F43.10', name: 'Acute Stress Disorder',
+    criteria: [
+      { lbl:'A', text:'Exposure to actual or threatened death, serious injury, or sexual violence (same as PTSD Criterion A).' },
+      { lbl:'B', text:'≥9 of 14 symptoms from any of 5 categories (intrusion, negative mood, dissociation, avoidance, arousal) beginning or worsening after trauma.', subs:[
+        'INTRUSION: Intrusive memories; nightmares; flashbacks; psychological distress at cues; physiological reactivity at cues',
+        'NEGATIVE MOOD: Persistent inability to experience positive emotion',
+        'DISSOCIATION: Altered sense of reality; amnesia',
+        'AVOIDANCE: Internal or external trauma reminders',
+        'AROUSAL: Sleep disturbance; hypervigilance; concentration problems; exaggerated startle; irritability/outbursts'
+      ]},
+      { lbl:'C', text:'Duration 3 days to 1 month after trauma.' },
+      { lbl:'D', text:'Clinically significant distress or impairment.' },
+      { lbl:'E', text:'Not attributable to substance or medical condition; not better explained by another disorder.' },
+    ]
+  },
+  { cat: 'trauma', code: 'F43.20', name: 'Adjustment Disorders',
+    criteria: [
+      { lbl:'A', text:'Emotional or behavioral symptoms in response to identifiable stressor(s) within 3 months of stressor onset.' },
+      { lbl:'B', text:'Clinically significant as evidenced by ≥1: marked distress out of proportion to stressor severity/context; significant impairment in functioning.' },
+      { lbl:'C', text:'Not another mental disorder that is merely exacerbated by stress.' },
+      { lbl:'D', text:'Does not represent normal bereavement.' },
+      { lbl:'E', text:'Does not persist >6 months after termination of stressor.' },
+    ],
+    note:'Specify: With depressed mood (F43.21); With anxiety (F43.22); With mixed anxiety and depressed mood (F43.23); With disturbance of conduct (F43.24); With mixed disturbance of emotions and conduct (F43.25); Unspecified (F43.20).'
+  },
+  { cat: 'trauma', code: 'F94.1', name: 'Reactive Attachment Disorder',
+    criteria: [
+      { lbl:'A', text:'Consistent pattern of inhibited, emotionally withdrawn behavior toward adult caregivers: rarely/minimally seeks comfort when distressed; rarely/minimally responds to comfort when distressed.' },
+      { lbl:'B', text:'Persistent social/emotional disturbance (≥2):', subs:[
+        'Minimal social/emotional responsiveness to others',
+        'Limited positive affect',
+        'Episodes of unexplained irritability, sadness, or fearfulness during nonthreatening interactions'
+      ]},
+      { lbl:'C', text:'Pattern attributed to grossly pathological care (neglect, multiple caregiver changes, unusual setting).' },
+      { lbl:'D', text:'Care in C is presumed responsible for behavior in A.' },
+      { lbl:'E', text:'Does not meet criteria for ASD.' },
+      { lbl:'F', text:'Present before age 5; developmental age ≥9 months.' },
+    ]
+  },
+  { cat: 'trauma', code: 'F94.2', name: 'Disinhibited Social Engagement Disorder',
+    criteria: [
+      { lbl:'A', text:'Pattern of behavior in which a child actively approaches and interacts with unfamiliar adults (≥2):', subs:[
+        'Little/no reticence with unfamiliar adults',
+        'Overly familiar verbal or physical behavior',
+        'Diminished or absent checking back with adult caregiver',
+        'Willingness to go off with unfamiliar adult'
+      ]},
+      { lbl:'B', text:'Not limited to impulsivity (as in ADHD) but reflects disinhibited social behavior.' },
+      { lbl:'C', text:'Attributed to grossly pathological care.' },
+      { lbl:'D', text:'Developmental age ≥9 months.' },
+    ]
+  },
+
+  // ─── DISSOCIATIVE ────────────────────────────────────────────────────────────
+  { cat: 'dissociative', code: 'F44.81', name: 'Dissociative Identity Disorder (DID)',
+    criteria: [
+      { lbl:'A', text:'Disruption of identity characterized by ≥2 distinct personality states (may be described as possession in some cultures). Marked discontinuity in sense of self and agency, with variations in affect, behavior, consciousness, memory, perception, cognition, and/or sensory-motor functioning.' },
+      { lbl:'B', text:'Recurrent gaps in recall of everyday events, personal information, and/or traumatic events inconsistent with ordinary forgetting.' },
+      { lbl:'C', text:'Clinically significant distress or impairment.' },
+      { lbl:'D', text:'Not part of normal cultural/religious practices.' },
+      { lbl:'E', text:'Not attributable to substance or medical condition.' },
+    ]
+  },
+  { cat: 'dissociative', code: 'F44.0', name: 'Dissociative Amnesia',
+    criteria: [
+      { lbl:'A', text:'Inability to recall autobiographical information, usually of traumatic/stressful nature, inconsistent with ordinary forgetting.' },
+      { lbl:'B', text:'Clinically significant distress or impairment.' },
+      { lbl:'C', text:'Not attributable to substance, neurological, or other medical condition.' },
+      { lbl:'D', text:'Not better explained by DID, PTSD, ASD, somatic symptom disorder, or major NCD.' },
+    ],
+    note:'Specify: With dissociative fugue (F44.1) — purposeful travel or bewildered wandering associated with amnesia.'
+  },
+  { cat: 'dissociative', code: 'F48.1', name: 'Depersonalization/Derealization Disorder',
+    criteria: [
+      { lbl:'A', text:'Persistent/recurrent experiences of depersonalization, derealization, or both:', subs:[
+        'DEPERSONALIZATION: Experiences of unreality, detachment, or being an outside observer of one\'s thoughts, feelings, sensations, body, or actions',
+        'DEREALIZATION: Experiences of unreality or detachment regarding surroundings (persons or objects as unreal, dreamlike, foggy, lifeless, visually distorted)'
+      ]},
+      { lbl:'B', text:'Reality testing remains intact during experiences.' },
+      { lbl:'C', text:'Clinically significant distress or impairment.' },
+      { lbl:'D', text:'Not attributable to substance or another medical condition.' },
+      { lbl:'E', text:'Not better explained by another mental disorder.' },
+    ]
+  },
+
+  // ─── SOMATIC ─────────────────────────────────────────────────────────────────
+  { cat: 'somatic', code: 'F45.1', name: 'Somatic Symptom Disorder',
+    criteria: [
+      { lbl:'A', text:'≥1 somatic symptom that is distressing or results in significant disruption of daily life.' },
+      { lbl:'B', text:'Excessive thoughts, feelings, or behaviors related to somatic symptoms or health concerns (≥1):', subs:[
+        'Disproportionate and persistent thoughts about seriousness of symptoms',
+        'Persistently high level of anxiety about health or symptoms',
+        'Excessive time and energy devoted to symptoms or health concerns'
+      ]},
+      { lbl:'C', text:'Although any one symptom may not be continuously present, symptomatic state is persistent (typically >6 months).' },
+    ],
+    note:'Specify: With predominant pain; Persistent; Severity: mild/moderate/severe.'
+  },
+  { cat: 'somatic', code: 'F45.21', name: 'Illness Anxiety Disorder',
+    criteria: [
+      { lbl:'A', text:'Preoccupation with having or acquiring a serious illness.' },
+      { lbl:'B', text:'Somatic symptoms absent or, if present, only mild. Preoccupation about illness, not symptoms themselves.' },
+      { lbl:'C', text:'High level of anxiety about health; easily alarmed about health status.' },
+      { lbl:'D', text:'Excessive health-related behaviors (checking body; reassurance-seeking) or maladaptive avoidance (avoiding appointments, hospitals).' },
+      { lbl:'E', text:'Illness preoccupation persists ≥6 months, though specific feared illness may change.' },
+      { lbl:'F', text:'Not better explained by another mental disorder.' },
+    ],
+    note:'Specify: Care-seeking type; Care-avoidant type.'
+  },
+  { cat: 'somatic', code: 'F44.x', name: 'Functional Neurological Symptom Disorder (Conversion Disorder)',
+    criteria: [
+      { lbl:'A', text:'≥1 symptom of altered voluntary motor or sensory function.' },
+      { lbl:'B', text:'Clinical findings provide evidence of incompatibility between symptom and recognized neurological or medical conditions.' },
+      { lbl:'C', text:'Symptom not better explained by another medical or mental disorder.' },
+      { lbl:'D', text:'Clinically significant distress or impairment, or warrants medical evaluation.' },
+    ],
+    note:'Specify symptom type: With weakness/paralysis; With abnormal movement; With swallowing symptoms; With speech symptom; With attacks/seizures; With anesthesia/sensory loss; With special sensory symptom; With mixed symptoms. Specify: Acute episode vs. Persistent; With/without psychological stressor.'
+  },
+  { cat: 'somatic', code: 'F68.10', name: 'Factitious Disorder Imposed on Self',
+    criteria: [
+      { lbl:'A', text:'Falsification of physical or psychological signs or symptoms, or induction of injury or disease, associated with identified deception.' },
+      { lbl:'B', text:'Presents self to others as ill, impaired, or injured.' },
+      { lbl:'C', text:'Deceptive behavior is evident even in absence of external rewards.' },
+      { lbl:'D', text:'Not better explained by another mental disorder such as delusional disorder or another psychotic disorder.' },
+    ],
+    note:'Specify: Single episode; Recurrent episodes. Factitious disorder imposed on another (F68.A) is also coded here.'
+  },
+
+  // ─── FEEDING & EATING ────────────────────────────────────────────────────────
+  { cat: 'feeding', code: 'F50.01', name: 'Anorexia Nervosa',
+    criteria: [
+      { lbl:'A', text:'Restriction of energy intake relative to requirements, leading to significantly low body weight in context of age, sex, developmental trajectory, and physical health.' },
+      { lbl:'B', text:'Intense fear of gaining weight or becoming fat, or persistent behavior that interferes with weight gain.' },
+      { lbl:'C', text:'Disturbance in way body weight/shape is experienced; undue influence of body weight/shape on self-evaluation; persistent lack of recognition of seriousness of current low body weight.' },
+    ],
+    note:'Specify: Restricting type (F50.01); Binge-eating/purging type (F50.02). Severity: Mild (BMI ≥17), Moderate (16–16.99), Severe (15–15.99), Extreme (<15).'
+  },
+  { cat: 'feeding', code: 'F50.2', name: 'Bulimia Nervosa',
+    criteria: [
+      { lbl:'A', text:'Recurrent episodes of binge eating (eating an amount that is definitely larger than most would eat in a similar period; sense of lack of control).' },
+      { lbl:'B', text:'Recurrent inappropriate compensatory behaviors to prevent weight gain (purging, fasting, excessive exercise).' },
+      { lbl:'C', text:'Binge eating and compensatory behaviors on average ≥1×/week for ≥3 months.' },
+      { lbl:'D', text:'Self-evaluation unduly influenced by body shape and weight.' },
+      { lbl:'E', text:'Disturbance does not occur exclusively during episodes of anorexia nervosa.' },
+    ],
+    note:'Severity: Mild (1–3 episodes/week), Moderate (4–7), Severe (8–13), Extreme (≥14).'
+  },
+  { cat: 'feeding', code: 'F50.81', name: 'Binge-Eating Disorder (BED)',
+    criteria: [
+      { lbl:'A', text:'Recurrent episodes of binge eating (≥3 of):', subs:[
+        'Eating much more rapidly than normal',
+        'Eating until feeling uncomfortably full',
+        'Eating large amounts when not physically hungry',
+        'Eating alone because of embarrassment',
+        'Feeling disgusted, depressed, or very guilty afterward'
+      ]},
+      { lbl:'B', text:'Marked distress regarding binge eating.' },
+      { lbl:'C', text:'Binge eating occurs, on average, ≥1 day/week for ≥3 months.' },
+      { lbl:'D', text:'Not associated with recurrent inappropriate compensatory behaviors and does not occur exclusively during bulimia or anorexia.' },
+    ]
+  },
+  { cat: 'feeding', code: 'F50.82', name: 'Avoidant/Restrictive Food Intake Disorder (ARFID)',
+    criteria: [
+      { lbl:'A', text:'Eating/feeding disturbance manifested by persistent failure to meet nutritional/energy needs (≥1):', subs:[
+        'Significant weight loss (failure to gain expected weight in children)',
+        'Significant nutritional deficiency',
+        'Dependence on enteral feeding or nutritional supplements',
+        'Marked interference with psychosocial functioning'
+      ]},
+      { lbl:'B', text:'Not explained by lack of available food or culturally sanctioned practice.' },
+      { lbl:'C', text:'Not attributable to concurrent medical condition or better explained by another mental disorder (if concurrent medical condition, exceeds what is usually associated).' },
+      { lbl:'D', text:'Not occurring exclusively during anorexia or bulimia; no evidence of disturbance in body weight/shape perception.' },
+    ]
+  },
+  { cat: 'feeding', code: 'F50.89', name: 'Pica',
+    criteria: [
+      { lbl:'A', text:'Persistent eating of nonnutritive, nonfood substances for ≥1 month.' },
+      { lbl:'B', text:'Eating is inappropriate to developmental level.' },
+      { lbl:'C', text:'Not part of culturally supported or socially normative practice.' },
+      { lbl:'D', text:'If during another mental disorder (e.g., ID, ASD, schizophrenia), severe enough to warrant additional clinical attention.' },
+    ]
+  },
+
+  // ─── SLEEP-WAKE ──────────────────────────────────────────────────────────────
+  { cat: 'sleep', code: 'G47.00', name: 'Insomnia Disorder',
+    criteria: [
+      { lbl:'A', text:'Predominant complaint of dissatisfaction with sleep quantity/quality (≥1):', subs:[
+        'Difficulty initiating sleep',
+        'Difficulty maintaining sleep (frequent awakenings or difficulty returning to sleep)',
+        'Early morning awakening with inability to return to sleep'
+      ]},
+      { lbl:'B', text:'Causes significant distress or impairment in social, occupational, educational, academic, behavioral, or other important functioning.' },
+      { lbl:'C', text:'Occurs ≥3 nights/week.' },
+      { lbl:'D', text:'Present ≥3 months.' },
+      { lbl:'E', text:'Despite adequate opportunity for sleep.' },
+      { lbl:'F', text:'Not explained by or occurring exclusively with another sleep-wake disorder.' },
+      { lbl:'G', text:'Not attributable to physiological effects of substance.' },
+      { lbl:'H', text:'Coexisting mental disorders and medical conditions do not adequately explain predominant complaint.' },
+    ],
+    note:'Specify: With non-sleep disorder mental comorbidity; with other medical comorbidity; with other sleep disorder. Episodic (<3 months); Persistent (≥3 months); Recurrent.'
+  },
+  { cat: 'sleep', code: 'G47.10', name: 'Hypersomnolence Disorder',
+    criteria: [
+      { lbl:'A', text:'Self-reported excessive sleepiness despite main sleep period ≥7 hours (≥1):', subs:[
+        'Recurrent periods of sleep or near-sleep within same day',
+        'Prolonged main sleep episode >9 hours that is nonrestorative',
+        'Difficulty being fully awake after abrupt awakening'
+      ]},
+      { lbl:'B', text:'≥3 times/week for ≥3 months.' },
+      { lbl:'C', text:'Significant distress or impairment.' },
+      { lbl:'D', text:'Not explained by another sleep disorder; not attributable to substance; coexisting mental/medical conditions do not explain.' },
+    ]
+  },
+  { cat: 'sleep', code: 'G47.419', name: 'Narcolepsy',
+    criteria: [
+      { lbl:'A', text:'Recurrent periods of irrepressible need to sleep, lapsing into sleep, or napping within same day, ≥3 times/week over past 3 months.' },
+      { lbl:'B', text:'≥1 of:', subs:[
+        'Episodes of cataplexy ≥ a few times per month',
+        'Hypocretin deficiency (CSF hypocretin-1 level ≤110 pg/mL or <1/3 mean control values)',
+        'Nocturnal polysomnography showing REM sleep latency ≤15 min or MSLT showing mean sleep latency ≤8 min and ≥2 sleep-onset REM periods'
+      ]},
+    ],
+    note:'Specify: With cataplexy or hypocretin deficiency; autosomal dominant cerebellar ataxia, deafness and narcolepsy; autosomal dominant narcolepsy, obesity, and type 2 diabetes; secondary to another medical condition.'
+  },
+  { cat: 'sleep', code: 'F51.3', name: 'Non-Rapid Eye Movement Sleep Arousal Disorders',
+    criteria: [
+      { lbl:'A', text:'Recurrent episodes of incomplete awakening from sleep (usually first third of major sleep episode) accompanied by either sleepwalking or sleep terrors.' },
+      { lbl:'B', text:'No or little dream imagery recalled.' },
+      { lbl:'C', text:'Amnesia for the episodes.' },
+      { lbl:'D', text:'Significant distress or impairment.' },
+      { lbl:'E', text:'Not attributable to substance or medical condition.' },
+      { lbl:'F', text:'Not better explained by another mental disorder.' },
+    ],
+    note:'Specify: Sleepwalking type (F51.3) — with sleep-related eating; with sleep-related sexual behavior. Sleep terror type (F51.4).'
+  },
+  { cat: 'sleep', code: 'F51.5', name: 'Nightmare Disorder',
+    criteria: [
+      { lbl:'A', text:'Repeated extended, dysphoric, and well-remembered dreams that usually involve threats to survival, security, or physical integrity.' },
+      { lbl:'B', text:'On awakening, rapidly becomes alert and oriented.' },
+      { lbl:'C', text:'Significant distress or impairment in social, occupational, or other functioning.' },
+      { lbl:'D', text:'Not attributable to physiological effects of substance or medical condition.' },
+      { lbl:'E', text:'Not explained by coexisting mental and medical disorders.' },
+    ]
+  },
+  { cat: 'sleep', code: 'G47.52', name: 'REM Sleep Behavior Disorder',
+    criteria: [
+      { lbl:'A', text:'Repeated episodes of arousal during sleep associated with vocalization and/or complex motor behaviors.' },
+      { lbl:'B', text:'These behaviors arise during REM sleep (usually >90 min after sleep onset; more frequent in latter half of sleep; rarely during naps).' },
+      { lbl:'C', text:'On awakening, individual is completely awake, alert, and not confused.' },
+      { lbl:'D', text:'PSG demonstrates REM without atonia, or based on clinical history of synucleinopathy diagnosis.' },
+      { lbl:'E', text:'Not attributable to substance or medical condition.' },
+      { lbl:'F', text:'Coexisting mental/medical disorders do not explain the episodes.' },
+    ]
+  },
+  { cat: 'sleep', code: 'G47.63', name: 'Restless Legs Syndrome (RLS)',
+    criteria: [
+      { lbl:'A', text:'Urge to move the legs, usually accompanied by or in response to uncomfortable sensations in the legs (all required):', subs:[
+        'Urge begins or worsens during rest/inactivity',
+        'Urge is partially or totally relieved by movement',
+        'Urge is worse in the evening or night'
+      ]},
+      { lbl:'B', text:'Criteria A symptoms occur ≥3 times/week and have persisted ≥3 months.' },
+      { lbl:'C', text:'Significant distress or impairment.' },
+      { lbl:'D', text:'Not attributable to another mental disorder or medical condition and not better explained by behavioral disorder (leg cramps, positional discomfort, etc.).' },
+      { lbl:'E', text:'Not attributable to substance or medication.' },
+    ]
+  },
+
+  // ─── SEXUAL DYSFUNCTIONS ─────────────────────────────────────────────────────
+  { cat: 'sexual', code: 'F52.31', name: 'Female Orgasmic Disorder',
+    criteria: [
+      { lbl:'A', text:'≥1 of following (on almost all/all occasions of sexual activity, ≥6 months):', subs:[
+        'Marked delay in, marked infrequency of, or absence of orgasm',
+        'Markedly reduced intensity of orgasmic sensations'
+      ]},
+      { lbl:'B', text:'Clinically significant distress.' },
+      { lbl:'C', text:'Not better explained by severe relationship distress, partner violence, other significant stressors, another mental disorder, substance, or medical condition.' },
+    ],
+    note:'Specify: Never experienced orgasm (lifelong) or previously experienced (acquired); generalized or situational; severity.'
+  },
+  { cat: 'sexual', code: 'F52.21', name: 'Erectile Disorder',
+    criteria: [
+      { lbl:'A', text:'≥1 of following on almost all/all occasions of sexual activity (≥6 months):', subs:[
+        'Marked difficulty obtaining erection',
+        'Marked difficulty maintaining erection until completion of sexual activity',
+        'Marked decrease in erectile rigidity'
+      ]},
+      { lbl:'B', text:'Clinically significant distress.' },
+      { lbl:'C', text:'Not better explained by relationship distress, partner violence, stressors, another mental disorder, substance, or medical condition.' },
+    ]
+  },
+  { cat: 'sexual', code: 'F52.32', name: 'Male Hypoactive Sexual Desire Disorder',
+    criteria: [
+      { lbl:'A', text:'Persistently or recurrently deficient (or absent) sexual/erotic thoughts or fantasies and desire for sexual activity for ≥6 months.' },
+      { lbl:'B', text:'Clinically significant distress.' },
+      { lbl:'C', text:'Not better explained by relationship distress, partner violence, other significant stressors, another mental disorder, substance, or medical condition.' },
+    ]
+  },
+  { cat: 'sexual', code: 'F52.0', name: 'Female Sexual Interest/Arousal Disorder',
+    criteria: [
+      { lbl:'A', text:'Lack of, or significantly reduced, sexual interest/arousal for ≥6 months (≥3 of):', subs:[
+        'Absent/reduced interest in sexual activity',
+        'Absent/reduced sexual/erotic thoughts or fantasies',
+        'No/reduced initiation of sexual activity; unreceptive to partner attempts',
+        'Absent/reduced sexual excitement/pleasure during sexual activity (almost all occasions)',
+        'Absent/reduced sexual interest/arousal in response to internal/external cues',
+        'Absent/reduced genital or nongenital sensations during sexual activity'
+      ]},
+      { lbl:'B', text:'Clinically significant distress.' },
+      { lbl:'C', text:'Not better explained by relationship distress, partner violence, other stressors, mental disorder, substance, or medical condition.' },
+    ]
+  },
+  { cat: 'sexual', code: 'F52.6', name: 'Genito-Pelvic Pain/Penetration Disorder',
+    criteria: [
+      { lbl:'A', text:'Persistent/recurrent difficulties for ≥6 months (≥1 of):', subs:[
+        'Difficulty having vaginal penetration during intercourse',
+        'Marked vulvovaginal or pelvic pain during intercourse or penetration attempts',
+        'Marked fear or anxiety about pain in anticipation of, during, or as a result of penetration',
+        'Marked tensing or tightening of pelvic floor muscles during attempted penetration'
+      ]},
+      { lbl:'B', text:'Clinically significant distress.' },
+      { lbl:'C', text:'Not better explained by another mental disorder, substance, or medical condition.' },
+    ]
+  },
+  { cat: 'sexual', code: 'F52.4', name: 'Delayed Ejaculation',
+    criteria: [
+      { lbl:'A', text:'Marked delay in ejaculation or marked infrequency or absence of ejaculation on almost all occasions of sexual activity (≥6 months).' },
+      { lbl:'B', text:'Clinically significant distress.' },
+      { lbl:'C', text:'Not better explained by relationship distress, partner violence, stressors, mental disorder, substance, or medical condition.' },
+    ]
+  },
+  { cat: 'sexual', code: 'F52.1', name: 'Early (Premature) Ejaculation',
+    criteria: [
+      { lbl:'A', text:'Persistent or recurrent pattern of ejaculation occurring during partnered sexual activity within ~1 minute following vaginal penetration and before individual wishes it, for ≥6 months.' },
+      { lbl:'B', text:'Clinically significant distress.' },
+      { lbl:'C', text:'Not better explained by relationship distress, partner violence, stressors, mental disorder, substance, or medical condition.' },
+    ]
+  },
+
+  // ─── GENDER DYSPHORIA ─────────────────────────────────────────────────────────
+  { cat: 'gender', code: 'F64.0', name: 'Gender Dysphoria in Adolescents and Adults',
+    criteria: [
+      { lbl:'A', text:'Marked incongruence between experienced/expressed gender and assigned gender, ≥6 months (≥2 of):', subs:[
+        'Marked incongruence between experienced/expressed gender and primary/secondary sex characteristics',
+        'Strong desire to be rid of primary/secondary sex characteristics due to marked incongruence',
+        'Strong desire for primary/secondary sex characteristics of another gender',
+        'Strong desire to be of another gender',
+        'Strong desire to be treated as another gender',
+        'Strong conviction that one has typical feelings/reactions of another gender'
+      ]},
+      { lbl:'B', text:'Clinically significant distress or impairment in social, occupational, or other important areas.' },
+    ],
+    note:'Specify: With a disorder/difference of sex development; Post-transition.'
+  },
+  { cat: 'gender', code: 'F64.0', name: 'Gender Dysphoria in Children',
+    criteria: [
+      { lbl:'A', text:'Marked incongruence between experienced/expressed gender and assigned gender, ≥6 months (≥6 of, including Criterion 1):', subs:[
+        '1. Strong desire to be of another gender or insistence that one is another gender',
+        '2. Strong preference for cross-gender clothing',
+        '3. Strong preference for cross-gender roles in make-believe play',
+        '4. Strong preference for toys, games, or activities stereotypically used by another gender',
+        '5. Strong preference for playmates of another gender',
+        '6. Strong rejection of toys, games, and activities typical of assigned gender',
+        '7. Strong dislike of one\'s sexual anatomy',
+        '8. Strong desire for physical sex characteristics matching experienced gender'
+      ]},
+      { lbl:'B', text:'Clinically significant distress or impairment.' },
+    ]
+  },
+
+  // ─── DISRUPTIVE / IMPULSE CONTROL ────────────────────────────────────────────
+  { cat: 'disruptive', code: 'F91.3', name: 'Oppositional Defiant Disorder (ODD)',
+    criteria: [
+      { lbl:'A', text:'Pattern of angry/irritable mood, argumentative/defiant behavior, or vindictiveness (≥4 symptoms from any category, with ≥1 non-sibling person, ≥6 months):', subs:[
+        'ANGRY/IRRITABLE MOOD: Often loses temper; often touchy or easily annoyed; often angry and resentful',
+        'ARGUMENTATIVE/DEFIANT: Often argues with authority figures; often defies/refuses rules; deliberately annoys others; often blames others for mistakes',
+        'VINDICTIVENESS: Spiteful or vindictive ≥2 times in past 6 months'
+      ]},
+      { lbl:'B', text:'Disturbance in behavior associated with distress in individual or others in immediate social context, or negatively impacts social/occupational/academic functioning.' },
+      { lbl:'C', text:'Not exclusively during psychotic, SUD, depressive, or bipolar episode; does not meet criteria for disruptive mood dysregulation disorder.' },
+    ],
+    note:'Specify severity: Mild (one setting); Moderate (≥2 settings); Severe (≥3 settings).'
+  },
+  { cat: 'disruptive', code: 'F91.x', name: 'Conduct Disorder',
+    criteria: [
+      { lbl:'A', text:'Repetitive and persistent pattern of behavior violating basic rights of others or major societal norms/rules (≥3 in past 12 months, ≥1 in past 6 months):', subs:[
+        'AGGRESSION TO PEOPLE/ANIMALS: Bullying/threatening/intimidating; initiating physical fights; used weapon; physically cruel to people; physically cruel to animals; stolen while confronting victim; forced sexual activity',
+        'DESTRUCTION OF PROPERTY: Deliberate fire-setting with intent to cause damage; deliberately destroyed others\' property',
+        'DECEITFULNESS/THEFT: Broken into house/building/car; lying to obtain goods or avoid obligations; stolen items of nontrivial value without confrontation',
+        'SERIOUS VIOLATIONS OF RULES: Staying out at night despite parental prohibition (before age 13); run away from home overnight ≥2 times; often truant before age 13'
+      ]},
+      { lbl:'B', text:'Significant impairment in social, academic, or occupational functioning.' },
+      { lbl:'C', text:'If ≥18, does not meet criteria for Antisocial PD.' },
+    ],
+    note:'Specify: Childhood onset (<10 years); Adolescent onset (≥10 years); Unspecified onset. Specify: With limited prosocial emotions (callous-unemotional traits). Severity: Mild/Moderate/Severe.'
+  },
+  { cat: 'disruptive', code: 'F63.81', name: 'Intermittent Explosive Disorder (IED)',
+    criteria: [
+      { lbl:'A', text:'Recurrent behavioral outbursts representing failure to control aggressive impulses (≥1 of):', subs:[
+        'Verbal aggression or physical aggression toward property, animals, or individuals ≥2 times/week on average for 3 months; not resulting in physical damage or injury',
+        '≥3 outbursts involving physical assault/destruction of property in 12-month period'
+      ]},
+      { lbl:'B', text:'Magnitude of aggression grossly out of proportion to provocation or stressor.' },
+      { lbl:'C', text:'Not premeditated; not to achieve tangible objective.' },
+      { lbl:'D', text:'Causes significant distress or impairment; associated with financial or legal consequences.' },
+      { lbl:'E', text:'Chronological age ≥6 (or equivalent developmental level).' },
+      { lbl:'F', text:'Not attributable to another mental disorder, medical condition, or substance.' },
+    ]
+  },
+  { cat: 'disruptive', code: 'F63.2', name: 'Kleptomania',
+    criteria: [
+      { lbl:'A', text:'Recurrent failure to resist impulses to steal objects not needed for personal use or monetary value.' },
+      { lbl:'B', text:'Increasing sense of tension immediately before committing the theft.' },
+      { lbl:'C', text:'Pleasure, gratification, or relief at the time of committing the theft.' },
+      { lbl:'D', text:'Stealing is not committed to express anger or vengeance; not in response to delusion or hallucination.' },
+      { lbl:'E', text:'Not better explained by conduct disorder, manic episode, or antisocial PD.' },
+    ]
+  },
+  { cat: 'disruptive', code: 'F63.1', name: 'Pyromania',
+    criteria: [
+      { lbl:'A', text:'Deliberate and purposeful fire setting on ≥2 occasions.' },
+      { lbl:'B', text:'Tension or affective arousal before the act.' },
+      { lbl:'C', text:'Fascination with, interest in, curiosity about, or attraction to fire and its context.' },
+      { lbl:'D', text:'Pleasure, gratification, or relief when setting fires or witnessing/participating in aftermath.' },
+      { lbl:'E', text:'Not for monetary gain, to conceal criminal activity, to express anger, to improve one\'s living circumstances, in response to delusion/hallucination; not due to impaired judgment.' },
+      { lbl:'F', text:'Not better explained by conduct disorder, manic episode, or antisocial PD.' },
+    ]
+  },
+
+  // ─── SUBSTANCE-RELATED ────────────────────────────────────────────────────────
+  { cat: 'substance', code: 'F1x.1x', name: 'Substance Use Disorder (General Criteria)',
+    criteria: [
+      { lbl:'A', text:'Problematic pattern of substance use leading to clinically significant impairment/distress (≥2 in 12 months):', subs:[
+        '1. Taking substance in larger amounts/longer than intended',
+        '2. Persistent desire or unsuccessful efforts to cut down or control use',
+        '3. Great deal of time spent obtaining, using, recovering',
+        '4. Craving or strong urge to use',
+        '5. Recurrent use resulting in failure to fulfill major obligations',
+        '6. Continued use despite persistent social/interpersonal problems',
+        '7. Important social, occupational, or recreational activities given up',
+        '8. Recurrent use in physically hazardous situations',
+        '9. Continued use despite knowledge of persistent physical/psychological problem',
+        '10. Tolerance (need for markedly increased amounts; diminished effect)',
+        '11. Withdrawal (characteristic syndrome OR use to relieve/avoid withdrawal)'
+      ]},
+    ],
+    note:'Applies to: Alcohol (F10.x), Cannabis (F12.x), Phencyclidine (F16.x), Other hallucinogens, Inhalants (F18.x), Opioids (F11.x), Sedatives/Hypnotics/Anxiolytics (F13.x), Stimulants (F15.x), Tobacco (F17.2x), Other/Unknown (F19.x). Severity: Mild (2–3), Moderate (4–5), Severe (≥6). Specify: In early remission; in sustained remission; on maintenance therapy; in controlled environment.'
+  },
+  { cat: 'substance', code: 'F63.0', name: 'Gambling Disorder',
+    criteria: [
+      { lbl:'A', text:'Persistent and recurrent problematic gambling behavior (≥4 in 12 months):', subs:[
+        'Needs to gamble with increasing amounts of money for desired excitement',
+        'Restless or irritable when attempting to cut down or stop',
+        'Repeated unsuccessful efforts to control, cut back, or stop',
+        'Often preoccupied with gambling',
+        'Often gambles when feeling distressed',
+        'After losing money, returns to get even ("chasing" losses)',
+        'Lies to conceal extent of involvement',
+        'Jeopardized or lost significant relationship, job, or opportunity',
+        'Relies on others to provide money to relieve desperate financial situations'
+      ]},
+      { lbl:'B', text:'Not better explained by manic episode.' },
+    ],
+    note:'Severity: Mild (4–5 criteria); Moderate (6–7); Severe (8–9). Specify: Episodic; Persistent; In early remission; In sustained remission.'
+  },
+
+  // ─── NEUROCOGNITIVE ──────────────────────────────────────────────────────────
+  { cat: 'neurocognitive', code: 'F02.x / G30.x', name: 'Major Neurocognitive Disorder (Dementia)',
+    criteria: [
+      { lbl:'A', text:'Evidence of significant cognitive decline from previous level of performance in ≥1 cognitive domain (complex attention, executive function, learning/memory, language, perceptual-motor, social cognition) based on: concern of individual/informant/clinician AND substantial impairment on cognitive testing.' },
+      { lbl:'B', text:'Deficits interfere with independence in everyday activities.' },
+      { lbl:'C', text:'Not occurring exclusively in context of a delirium.' },
+      { lbl:'D', text:'Not better explained by another mental disorder.' },
+    ],
+    note:'Specify etiology: Alzheimer\'s disease; Vascular; Lewy bodies; Frontotemporal (behavioral/language variant); TBI; Substance/medication; HIV; Prion disease; Parkinson\'s; Huntington\'s; Multiple etiologies; Unspecified. Severity: Mild (difficulty with complex IADLs); Moderate (difficulty with basic ADLs); Severe (fully dependent).'
+  },
+  { cat: 'neurocognitive', code: 'G31.84', name: 'Mild Neurocognitive Disorder (Mild Cognitive Impairment)',
+    criteria: [
+      { lbl:'A', text:'Evidence of modest cognitive decline from previous level of performance in ≥1 cognitive domain based on: concern of individual/informant/clinician AND modest impairment on cognitive testing.' },
+      { lbl:'B', text:'Deficits do not interfere with independence in everyday activities.' },
+      { lbl:'C', text:'Not occurring exclusively in context of a delirium.' },
+      { lbl:'D', text:'Not better explained by another mental disorder.' },
+    ],
+    note:'Same etiological subtypes as Major NCD.'
+  },
+  { cat: 'neurocognitive', code: 'F05', name: 'Delirium',
+    criteria: [
+      { lbl:'A', text:'Disturbance in attention (reduced ability to direct, focus, sustain, and shift attention) and awareness (reduced orientation to environment).' },
+      { lbl:'B', text:'Develops over short period (hours to few days), represents change from baseline, and fluctuates in severity throughout day.' },
+      { lbl:'C', text:'Additional disturbance in cognition (memory deficit, disorientation, language, visuospatial ability, or perception).' },
+      { lbl:'D', text:'Criteria A and C not better explained by a preexisting/established NCD and do not occur in severely reduced arousal (coma).' },
+      { lbl:'E', text:'Evidence from history, physical exam, or lab findings that disturbance is direct physiological consequence of medical condition, substance, medication, or multiple etiologies.' },
+    ],
+    note:'Specify: Substance intoxication; Substance withdrawal; Medication-induced; Due to another medical condition; Due to multiple etiologies. Specify: Acute (<1 month); Persistent (≥1 month). Specify: Hyperactive; Hypoactive; Mixed activity level.'
+  },
+
+  // ─── PERSONALITY ─────────────────────────────────────────────────────────────
+  { cat: 'personality', code: 'F60.0', name: 'Paranoid Personality Disorder',
+    criteria: [
+      { lbl:'A', text:'Pervasive distrust and suspiciousness (≥4):', subs:[
+        'Suspects others are exploiting, harming, or deceiving them',
+        'Preoccupied with unjustified doubts about loyalty/trustworthiness of associates',
+        'Reluctant to confide due to fear that information will be used against them',
+        'Reads demeaning or threatening meanings into benign remarks',
+        'Persistently bears grudges',
+        'Perceives attacks on character not apparent to others; reacts with anger/counterattack',
+        'Recurrent suspicious of fidelity of spouse/partner'
+      ]},
+      { lbl:'B', text:'Not exclusively during schizophrenia, bipolar/depressive disorder with psychotic features, or another psychotic disorder, and not attributable to physiological effects of medical condition.' },
+    ]
+  },
+  { cat: 'personality', code: 'F60.1', name: 'Schizoid Personality Disorder',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of detachment from social relationships and restricted range of expression in interpersonal settings (≥4):', subs:[
+        'Neither desires nor enjoys close relationships',
+        'Almost always chooses solitary activities',
+        'Little interest in sexual experiences',
+        'Takes pleasure in few activities',
+        'Lacks close friends other than first-degree relatives',
+        'Appears indifferent to praise or criticism',
+        'Shows emotional coldness, detachment, or flat affect'
+      ]},
+      { lbl:'B', text:'Not occurring exclusively during schizophrenia, bipolar/depressive disorder with psychotic features, or another psychotic disorder or autism spectrum disorder, and not attributable to a medical condition.' },
+    ]
+  },
+  { cat: 'personality', code: 'F60.3', name: 'Borderline Personality Disorder (BPD)',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of instability in interpersonal relationships, self-image, and affects, marked impulsivity (≥5):', subs:[
+        'Frantic efforts to avoid real or imagined abandonment',
+        'Unstable and intense interpersonal relationships alternating between idealization and devaluation',
+        'Identity disturbance: markedly and persistently unstable self-image or sense of self',
+        'Impulsivity in ≥2 potentially self-damaging areas',
+        'Recurrent suicidal behavior, gestures, threats, or self-mutilating behavior',
+        'Affective instability due to marked mood reactivity (episodic dysphoria, irritability, anxiety lasting hours, rarely >few days)',
+        'Chronic feelings of emptiness',
+        'Inappropriate, intense anger or difficulty controlling anger',
+        'Transient, stress-related paranoid ideation or severe dissociative symptoms'
+      ]},
+    ]
+  },
+  { cat: 'personality', code: 'F60.2', name: 'Antisocial Personality Disorder (ASPD)',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of disregard for and violation of rights of others (since age 15, ≥3):', subs:[
+        'Failure to conform to social norms with respect to lawful behaviors',
+        'Deceitfulness (lying, using false identities, conning others)',
+        'Impulsivity or failure to plan ahead',
+        'Irritability and aggressiveness',
+        'Reckless disregard for safety of self or others',
+        'Consistent irresponsibility (work, financial obligations)',
+        'Lack of remorse'
+      ]},
+      { lbl:'B', text:'Age ≥18.' },
+      { lbl:'C', text:'Evidence of Conduct Disorder before age 15.' },
+      { lbl:'D', text:'Not exclusively during schizophrenia or bipolar disorder.' },
+    ]
+  },
+  { cat: 'personality', code: 'F60.4', name: 'Histrionic Personality Disorder',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of excessive emotionality and attention seeking (≥5):', subs:[
+        'Uncomfortable when not center of attention',
+        'Interaction often characterized by inappropriate sexual seductive or provocative behavior',
+        'Rapidly shifting and shallow expression of emotions',
+        'Consistently uses physical appearance to draw attention to self',
+        'Speech impressionistic and lacking in detail',
+        'Self-dramatization, theatricality, exaggerated expression of emotion',
+        'Suggestible — easily influenced by others or circumstances',
+        'Considers relationships more intimate than they actually are'
+      ]},
+    ]
+  },
+  { cat: 'personality', code: 'F60.81', name: 'Narcissistic Personality Disorder (NPD)',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of grandiosity, need for admiration, lack of empathy (≥5):', subs:[
+        'Grandiose sense of self-importance',
+        'Preoccupied with fantasies of unlimited success, power, brilliance, beauty, or ideal love',
+        'Believes self is "special" and should associate only with high-status people/institutions',
+        'Requires excessive admiration',
+        'Sense of entitlement',
+        'Interpersonally exploitative',
+        'Lacks empathy',
+        'Often envious of others or believes others are envious',
+        'Arrogant, haughty behaviors or attitudes'
+      ]},
+    ]
+  },
+  { cat: 'personality', code: 'F60.6', name: 'Avoidant Personality Disorder',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of social inhibition, feelings of inadequacy, hypersensitivity to negative evaluation (≥4):', subs:[
+        'Avoids activities involving significant interpersonal contact due to fear of criticism/rejection',
+        'Unwilling to get involved unless certain of being liked',
+        'Restraint in intimate relationships due to fear of being shamed/ridiculed',
+        'Preoccupied with being criticized or rejected in social situations',
+        'Inhibited in new interpersonal situations due to feelings of inadequacy',
+        'Views self as socially inept, personally unappealing, or inferior',
+        'Reluctant to take risks or engage in new activities due to potential embarrassment'
+      ]},
+    ]
+  },
+  { cat: 'personality', code: 'F60.7', name: 'Dependent Personality Disorder',
+    criteria: [
+      { lbl:'A', text:'Pervasive and excessive need to be taken care of, submissive/clinging behavior, fear of separation (≥5):', subs:[
+        'Difficulty making everyday decisions without excessive reassurance',
+        'Needs others to assume responsibility for most major areas of life',
+        'Difficulty expressing disagreement due to fear of loss of support',
+        'Difficulty initiating projects or doing things on own',
+        'Goes to excessive lengths to obtain nurturance and support from others',
+        'Feels uncomfortable/helpless when alone due to fear of inability to care for self',
+        'Urgently seeks another relationship when one ends',
+        'Unrealistically preoccupied with fears of being left to care for self'
+      ]},
+    ]
+  },
+  { cat: 'personality', code: 'F60.5', name: 'Obsessive-Compulsive Personality Disorder (OCPD)',
+    criteria: [
+      { lbl:'A', text:'Pervasive pattern of preoccupation with orderliness, perfectionism, mental and interpersonal control (≥4):', subs:[
+        'Preoccupied with details, rules, lists, order, organization, or schedules to the extent that major point of activity is lost',
+        'Perfectionism interferes with task completion',
+        'Excessively devoted to work and productivity',
+        'Overconscientious, scrupulous, and inflexible about morality/ethics',
+        'Unable to discard worn-out or worthless objects',
+        'Reluctant to delegate unless others submit to their exact way',
+        'Adopts a miserly spending style',
+        'Shows rigidity and stubbornness'
+      ]},
+    ]
+  },
+
+  // ─── PARAPHILIC ──────────────────────────────────────────────────────────────
+  { cat: 'paraphilic', code: 'F65.3', name: 'Voyeuristic Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent and intense sexual arousal from observing an unsuspecting person who is naked, disrobing, or engaging in sexual activity, manifested by fantasies, urges, or behaviors.' },
+      { lbl:'B', text:'Individual has acted on these urges with a nonconsenting person, OR urges/fantasies cause clinically significant distress or impairment.' },
+      { lbl:'C', text:'Individual experiencing arousal is ≥18 years.' },
+    ]
+  },
+  { cat: 'paraphilic', code: 'F65.2', name: 'Exhibitionistic Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent and intense sexual arousal from the exposure of one\'s genitals to an unsuspecting person, manifested by fantasies, urges, or behaviors.' },
+      { lbl:'B', text:'Individual has acted on these urges with a nonconsenting person, OR urges/fantasies cause clinically significant distress or impairment.' },
+    ],
+    note:'Specify: Sexually attracted to prepubertal children; sexually attracted to physically mature individuals; sexually attracted to both.'
+  },
+  { cat: 'paraphilic', code: 'F65.81', name: 'Frotteuristic Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent and intense sexual arousal from touching or rubbing against a nonconsenting person, manifested by fantasies, urges, or behaviors.' },
+      { lbl:'B', text:'Individual has acted on these urges with a nonconsenting person, OR urges/fantasies cause clinically significant distress or impairment.' },
+    ]
+  },
+  { cat: 'paraphilic', code: 'F65.4', name: 'Pedophilic Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent, intense sexual urges/fantasies/behaviors involving sexual activity with a prepubescent child (generally ≤13 years).' },
+      { lbl:'B', text:'Individual has acted on these urges, or urges/fantasies cause marked distress or interpersonal difficulty.' },
+      { lbl:'C', text:'Individual is ≥16 years and ≥5 years older than victim.' },
+    ]
+  },
+  { cat: 'paraphilic', code: 'F65.51', name: 'Sexual Masochism Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent and intense sexual arousal from being humiliated, beaten, bound, or otherwise made to suffer.' },
+      { lbl:'B', text:'Fantasies, urges, or behaviors cause clinically significant distress or impairment.' },
+    ],
+    note:'Specify: With asphyxiophilia.'
+  },
+  { cat: 'paraphilic', code: 'F65.52', name: 'Sexual Sadism Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent and intense sexual arousal from physical or psychological suffering of another person, manifested by fantasies, urges, or behaviors.' },
+      { lbl:'B', text:'Individual has acted on these urges with a nonconsenting person, OR urges/fantasies cause clinically significant distress or impairment.' },
+    ]
+  },
+  { cat: 'paraphilic', code: 'F65.0', name: 'Fetishistic Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent and intense sexual arousal from either the use of nonliving objects or a highly specific focus on nongenital body part(s).' },
+      { lbl:'B', text:'Fantasies, urges, or behaviors cause clinically significant distress or impairment.' },
+      { lbl:'C', text:'Fetish objects are not limited to articles of clothing used in cross-dressing or devices designed for genital stimulation.' },
+    ]
+  },
+  { cat: 'paraphilic', code: 'F65.1', name: 'Transvestic Disorder',
+    criteria: [
+      { lbl:'A', text:'Over ≥6 months, recurrent and intense sexual arousal from cross-dressing, manifested by fantasies, urges, or behaviors.' },
+      { lbl:'B', text:'Fantasies, urges, or behaviors cause clinically significant distress or impairment.' },
+    ],
+    note:'Specify: With fetishism; With autogynephilia.'
+  },
+
+  // ─── OTHER ────────────────────────────────────────────────────────────────────
+  { cat: 'other', code: 'F54', name: 'Psychological Factors Affecting Other Medical Conditions',
+    criteria: [
+      { lbl:'A', text:'A medical symptom or condition (other than a mental disorder) is present.' },
+      { lbl:'B', text:'Psychological or behavioral factors adversely affect the medical condition in ≥1 way:', subs:[
+        'Factors influenced the course of the medical condition',
+        'Factors interfere with treatment',
+        'Factors constitute additional health risks',
+        'Factors influence underlying pathophysiology'
+      ]},
+      { lbl:'C', text:'Factors in B are not better explained by another mental disorder.' },
+    ]
+  },
+  { cat: 'other', code: 'R41.3', name: 'Unspecified Neurocognitive Disorder',
+    criteria: [
+      { lbl:'—', text:'Symptoms characteristic of a neurocognitive disorder that cause clinically significant distress or impairment, but do not meet full criteria for any specific NCD and do not provide sufficient information to establish etiology.' },
+    ]
+  },
+  { cat: 'other', code: 'F99', name: 'Unspecified Mental Disorder',
+    criteria: [
+      { lbl:'—', text:'Symptoms characteristic of a mental disorder that cause clinically significant distress or impairment, but do not meet full criteria for any specific mental disorder. Use when there is insufficient information to make a more specific diagnosis.' },
+    ]
+  },
+];
+
+// ── BUILD UI ──────────────────────────────────────────────────────────────────
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  CATEGORIES.forEach(cat => {
+    const count = DATA.filter(d => d.cat === cat.id).length;
+    const item = document.createElement('div');
+    item.className = 'sidebar-item';
+    item.dataset.cat = cat.id;
+    item.innerHTML = `<span class="sidebar-dot" style="background:${cat.color}"></span><span>${cat.label}</span><span class="sidebar-count">${count}</span>`;
+    item.addEventListener('click', () => scrollToChapter(cat.id));
+    nav.appendChild(item);
+  });
+}
+
+function buildChapters() {
+  const container = document.getElementById('chaptersContainer');
+  CATEGORIES.forEach(cat => {
+    const diagnoses = DATA.filter(d => d.cat === cat.id);
+    if (!diagnoses.length) return;
+    const chapter = document.createElement('div');
+    chapter.className = 'chapter';
+    chapter.id = 'cat-' + cat.id;
+
+    const header = document.createElement('div');
+    header.className = 'chapter-header';
+    header.innerHTML = `
+      <span class="chapter-dot" style="background:${cat.color}"></span>
+      <h2 class="chapter-title">${cat.label}</h2>
+      <span class="chapter-count">${diagnoses.length}</span>
+      <span class="chapter-chevron">▶</span>
+    `;
+    header.addEventListener('click', () => chapter.classList.toggle('open'));
+
+    const body = document.createElement('div');
+    body.className = 'chapter-body';
+    diagnoses.forEach(dx => {
+      body.appendChild(buildCard(dx, cat.color));
+    });
+
+    chapter.appendChild(header);
+    chapter.appendChild(body);
+    container.appendChild(chapter);
+  });
+}
+
+function buildCard(dx, color) {
+  const card = document.createElement('div');
+  card.className = 'dx-card';
+  card.dataset.search = (dx.name + ' ' + dx.code + ' ' + (dx.criteria||[]).map(c => c.text + ' ' + (c.subs||[]).join(' ')).join(' ') + ' ' + (dx.note||'')).toLowerCase();
+
+  const header = document.createElement('div');
+  header.className = 'dx-header';
+  header.innerHTML = `<span class="dx-code">${dx.code}</span><span class="dx-name">${dx.name}</span><span class="dx-chevron">▶</span>`;
+  header.addEventListener('click', () => {
+    card.classList.toggle('open');
+  });
+
+  const body = document.createElement('div');
+  body.className = 'dx-body';
+
+  if (dx.criteria && dx.criteria.length) {
+    const title = document.createElement('div');
+    title.className = 'dx-section-title';
+    title.textContent = 'Diagnostic Criteria';
+    body.appendChild(title);
+    const list = document.createElement('ul');
+    list.className = 'criteria-list';
+    dx.criteria.forEach(c => {
+      const li = document.createElement('li');
+      let html = `<span class="lbl">${c.lbl}</span><span>${c.text}`;
+      if (c.subs && c.subs.length) {
+        html += '<ul class="sub-list">' + c.subs.map(s => `<li>${s}</li>`).join('') + '</ul>';
+      }
+      html += '</span>';
+      li.innerHTML = html;
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+  }
+
+  if (dx.note) {
+    const note = document.createElement('div');
+    note.className = 'criteria-note';
+    note.textContent = dx.note;
+    body.appendChild(note);
+  }
+
+  card.appendChild(header);
+  card.appendChild(body);
+  return card;
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────────────────
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => doSearch(e.target.value.trim().toLowerCase()), 120);
+});
+
+function doSearch(q) {
+  const cards = document.querySelectorAll('.dx-card');
+  const chapters = document.querySelectorAll('.chapter');
+  const countEl = document.getElementById('resultCount');
+  let visibleCount = 0;
+
+  // Remove previous highlights
+  document.querySelectorAll('.dx-name, .dx-code').forEach(el => {
+    el.innerHTML = el.textContent;
+  });
+
+  if (!q) {
+    cards.forEach(c => { c.classList.remove('hidden'); });
+    chapters.forEach(ch => { ch.style.display = ''; ch.classList.remove('open'); });
+    countEl.textContent = '';
+    countEl.classList.remove('active');
+    document.getElementById('emptyState').classList.remove('visible');
+    return;
+  }
+
+  cards.forEach(card => {
+    const matches = card.dataset.search.includes(q);
+    if (matches) {
+      card.classList.remove('hidden');
+      visibleCount++;
+      // Highlight name
+      const nameEl = card.querySelector('.dx-name');
+      nameEl.innerHTML = highlight(nameEl.textContent, q);
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  chapters.forEach(ch => {
+    const anyVisible = [...ch.querySelectorAll('.dx-card')].some(c => !c.classList.contains('hidden'));
+    ch.style.display = anyVisible ? '' : 'none';
+    ch.classList.toggle('open', anyVisible);
+  });
+
+  countEl.textContent = `${visibleCount} result${visibleCount !== 1 ? 's' : ''}`;
+  countEl.classList.toggle('active', visibleCount > 0);
+  document.getElementById('emptyState').classList.toggle('visible', visibleCount === 0);
+}
+
+function highlight(text, q) {
+  const idx = text.toLowerCase().indexOf(q);
+  if (idx === -1) return text;
+  return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + q.length) + '</mark>' + highlight(text.slice(idx + q.length), q);
+}
+
+// ── SCROLL ────────────────────────────────────────────────────────────────────
+function scrollToChapter(id) {
+  const el = document.getElementById('cat-' + id);
+  if (el) {
+    el.classList.add('open');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+    document.querySelector(`.sidebar-item[data-cat="${id}"]`).classList.add('active');
+  }
+  if (window.innerWidth <= 700) closeSidebar();
+}
+
+// ── SIDEBAR TOGGLE ────────────────────────────────────────────────────────────
+document.getElementById('sidebarToggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); }
+
+// Intersection observer for sidebar active state
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id.replace('cat-', '');
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      const item = document.querySelector(`.sidebar-item[data-cat="${id}"]`);
+      if (item) item.classList.add('active');
+    }
+  });
+}, { threshold: 0.1 });
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+buildSidebar();
+buildChapters();
+document.querySelectorAll('.chapter').forEach(ch => observer.observe(ch));
+</script>
+</body>
+</html>
